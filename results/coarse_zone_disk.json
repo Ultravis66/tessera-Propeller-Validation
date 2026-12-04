@@ -1,0 +1,58 @@
+{
+ "variant": "coarse_zone_disk",
+ "note": "coarse, rotating zone as in the original case on disk: x -0.1 to 0.95 m (ends on the hub), radius 0.5 m",
+ "started": "2026-11-27 10:44:25",
+ "cores": 16,
+ "surfaceChecks": {
+  "openEdges": 0,
+  "nonManifoldEdges": 0,
+  "degenerateTriangles": 0,
+  "duplicateTriangles": 0
+ },
+ "mesh": "PASS cells=586343 maxSkew=2.924492 skewFaces=0 maxNonOrtho=68.584179 severe70=0 qualityPasses=1 time=0:17.75 memKB=972348",
+ "meshSeconds": 29.7,
+ "cells": 586343,
+ "maxSkewness": 2.924492,
+ "maxNonOrtho": 68.584179,
+ "setupProblems": [],
+ "records": {},
+ "solveSeconds": 515.2,
+ "solverExit": 0,
+ "converged": true,
+ "stoppedSteady": "the monitored values changed by less than 0.05 % over the last 300 iterations (most: force x, 0.0469 %; iteration 770)",
+ "steps": 772,
+ "finalResiduals": {
+  "U": 1.4130232e-05,
+  "p": 2.7828011e-05,
+  "omega": 1.6349742e-06,
+  "k": 9.8913488e-07
+ },
+ "time": "772",
+ "results": {
+  "thrust": 3710.5520409909086,
+  "torque": 756.4609600701299,
+  "thrust_swing": 0.07484819999990577
+ },
+ "comparison": [
+  {
+   "quantity": "thrust",
+   "value": 3710.5520409909086,
+   "expected": 4506.0,
+   "unit": "N",
+   "error": -0.17653083866158265,
+   "tolerance": 0.05,
+   "ok": false
+  },
+  {
+   "quantity": "torque",
+   "value": 756.4609600701299,
+   "expected": 735.0,
+   "unit": "N m",
+   "error": 0.029198585129428415,
+   "tolerance": 0.05,
+   "ok": true
+  }
+ ],
+ "status": "MISS",
+ "seconds": 549.7
+}

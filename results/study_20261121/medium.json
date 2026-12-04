@@ -1,0 +1,56 @@
+{
+ "variant": "medium",
+ "note": "snapped mesh, propeller cells 3.1 mm, box 12.5 mm, 5 default layers (close to the snappyHexMesh sizes)",
+ "started": "2026-11-21 06:27:25",
+ "cores": 16,
+ "surfaceChecks": {
+  "openEdges": 0,
+  "nonManifoldEdges": 0,
+  "degenerateTriangles": 0,
+  "duplicateTriangles": 0
+ },
+ "mesh": "PASS cells=2600968 maxSkew=2.9907972 skewFaces=0 maxNonOrtho=69.884976 severe70=0 qualityPasses=1 time=1:03.86 memKB=3808592",
+ "meshSeconds": 130.3,
+ "cells": 2600968,
+ "maxSkewness": 2.9907972,
+ "maxNonOrtho": 69.884976,
+ "setupProblems": [],
+ "solveSeconds": 5754.9,
+ "solverExit": 0,
+ "converged": false,
+ "steps": 1829,
+ "finalResiduals": {
+  "U": 0.00027604238,
+  "p": 0.00056134231,
+  "omega": 6.3781141e-06,
+  "k": 1.5947252e-05
+ },
+ "time": "1829",
+ "results": {
+  "thrust": 3533.8726974693986,
+  "torque": 591.8523633202186,
+  "thrust_swing": 6.716259500000433
+ },
+ "comparison": [
+  {
+   "quantity": "thrust",
+   "value": 3533.8726974693986,
+   "expected": 4506.0,
+   "unit": "N",
+   "error": -0.21574063527088358,
+   "tolerance": 0.05,
+   "ok": false
+  },
+  {
+   "quantity": "torque",
+   "value": 591.8523633202186,
+   "expected": 735.0,
+   "unit": "N m",
+   "error": -0.1947586893602468,
+   "tolerance": 0.05,
+   "ok": false
+  }
+ ],
+ "status": "MISS",
+ "seconds": 5902.9
+}

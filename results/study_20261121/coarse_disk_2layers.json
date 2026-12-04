@@ -1,0 +1,56 @@
+{
+ "variant": "coarse_disk_2layers",
+ "note": "coarse, original zone, snapped mesh with 2 layers",
+ "started": "2026-11-21 09:51:16",
+ "cores": 16,
+ "surfaceChecks": {
+  "openEdges": 0,
+  "nonManifoldEdges": 0,
+  "degenerateTriangles": 0,
+  "duplicateTriangles": 0
+ },
+ "mesh": "PASS cells=463079 maxSkew=2.3472682 skewFaces=0 maxNonOrtho=61.188148 severe70=0 qualityPasses=1 time=0:12.45 memKB=822720",
+ "meshSeconds": 24.7,
+ "cells": 463079,
+ "maxSkewness": 2.3472682,
+ "maxNonOrtho": 61.188148,
+ "setupProblems": [],
+ "solveSeconds": 1330.9,
+ "solverExit": 0,
+ "converged": false,
+ "steps": 4000,
+ "finalResiduals": {
+  "U": 3.5516834e-05,
+  "p": 0.00011367553,
+  "omega": 5.1122686e-06,
+  "k": 4.2936392e-06
+ },
+ "time": "4000",
+ "results": {
+  "thrust": 4028.0247794760003,
+  "torque": 751.027760935,
+  "thrust_swing": 0.6933287000001656
+ },
+ "comparison": [
+  {
+   "quantity": "thrust",
+   "value": 4028.0247794760003,
+   "expected": 4506.0,
+   "unit": "N",
+   "error": -0.10607528196271632,
+   "tolerance": 0.05,
+   "ok": false
+  },
+  {
+   "quantity": "torque",
+   "value": 751.027760935,
+   "expected": 735.0,
+   "unit": "N m",
+   "error": 0.02180647746258496,
+   "tolerance": 0.05,
+   "ok": true
+  }
+ ],
+ "status": "MISS",
+ "seconds": 1359.5
+}

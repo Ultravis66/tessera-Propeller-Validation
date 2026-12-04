@@ -1,0 +1,56 @@
+{
+ "variant": "coarse_zone_readme",
+ "note": "coarse, rotating zone as in the published topoSetDict: a cylinder along z, radius 0.64 m, centred at x 0.56",
+ "started": "2026-11-21 08:38:17",
+ "cores": 16,
+ "surfaceChecks": {
+  "openEdges": 0,
+  "nonManifoldEdges": 0,
+  "degenerateTriangles": 0,
+  "duplicateTriangles": 0
+ },
+ "mesh": "PASS cells=586343 maxSkew=2.924492 skewFaces=0 maxNonOrtho=68.584179 severe70=0 qualityPasses=1 time=0:14.42 memKB=968084",
+ "meshSeconds": 26.8,
+ "cells": 586343,
+ "maxSkewness": 2.924492,
+ "maxNonOrtho": 68.584179,
+ "setupProblems": [],
+ "solveSeconds": 1728.8,
+ "solverExit": 0,
+ "converged": false,
+ "steps": 4000,
+ "finalResiduals": {
+  "U": 1.7551799e-09,
+  "p": 1.6214865e-07,
+  "omega": 0.00035551067,
+  "k": 6.3394076e-10
+ },
+ "time": "4000",
+ "results": {
+  "thrust": 3988.09837744,
+  "torque": 868.9987283510001,
+  "thrust_swing": 0.001580999999987398
+ },
+ "comparison": [
+  {
+   "quantity": "thrust",
+   "value": 3988.09837744,
+   "expected": 4506.0,
+   "unit": "N",
+   "error": -0.11493600145583663,
+   "tolerance": 0.05,
+   "ok": false
+  },
+  {
+   "quantity": "torque",
+   "value": 868.9987283510001,
+   "expected": 735.0,
+   "unit": "N m",
+   "error": 0.18231119503537424,
+   "tolerance": 0.05,
+   "ok": false
+  }
+ ],
+ "status": "MISS",
+ "seconds": 1760.7
+}

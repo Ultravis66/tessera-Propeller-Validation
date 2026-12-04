@@ -1,0 +1,56 @@
+{
+ "variant": "coarse_zone_huge",
+ "note": "coarse, rotating zone x -1 to 3.5 m, radius 1 m: does the thrust settle as the zone grows?",
+ "started": "2026-11-21 09:13:31",
+ "cores": 16,
+ "surfaceChecks": {
+  "openEdges": 0,
+  "nonManifoldEdges": 0,
+  "degenerateTriangles": 0,
+  "duplicateTriangles": 0
+ },
+ "mesh": "PASS cells=586343 maxSkew=2.924492 skewFaces=0 maxNonOrtho=68.584179 severe70=0 qualityPasses=1 time=0:14.41 memKB=972580",
+ "meshSeconds": 26.8,
+ "cells": 586343,
+ "maxSkewness": 2.924492,
+ "maxNonOrtho": 68.584179,
+ "setupProblems": [],
+ "solveSeconds": 1733.5,
+ "solverExit": 0,
+ "converged": false,
+ "steps": 3794,
+ "finalResiduals": {
+  "U": 0.015139052,
+  "p": 0.019243523,
+  "omega": 0.00021764634,
+  "k": 0.0054845977
+ },
+ "time": "3794",
+ "results": {
+  "thrust": 374.57961074499997,
+  "torque": 218.29501563850002,
+  "thrust_swing": 125.16493709999997
+ },
+ "comparison": [
+  {
+   "quantity": "thrust",
+   "value": 374.57961074499997,
+   "expected": 4506.0,
+   "unit": "N",
+   "error": -0.9168709252674213,
+   "tolerance": 0.05,
+   "ok": false
+  },
+  {
+   "quantity": "torque",
+   "value": 218.29501563850002,
+   "expected": 735.0,
+   "unit": "N m",
+   "error": -0.7029999787231292,
+   "tolerance": 0.05,
+   "ok": false
+  }
+ ],
+ "status": "MISS",
+ "seconds": 1765.3
+}

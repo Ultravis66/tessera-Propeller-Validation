@@ -45,13 +45,28 @@ Acceptance was set at ±5 % on both thrust and torque. No Tessera run met both, 
 
 The pictures on this page are from the first row, the finest mesh.
 
-Further runs made while the case was studied, on earlier builds of the mesher (numbers from the study notes; their records are not in this repository):
+### The study of 21 November 2026
 
-| Run | Thrust | Torque |
-| --- | ---: | ---: |
-| Snapped, 1 layer, 422,000 cells | 4272 N (−5.2 %) | 748 N m (+1.8 %) |
-| Snapped, 2 layers, 2.1 million cells | −6.1 % | +7.6 % |
-| Turning (sliding) mesh instead of the rotating frame, 436,000 cells, 6.7 turns | 3887 N (−13.7 %) | 583 N m (−20.7 %) |
+Fourteen runs on an earlier build of the mesher, varying the wall treatment and the rotating zone on the coarse sizes (propeller cells 6.25 mm) unless stated. Each has its record. "Stopped at 4000 iterations" means the residual target was not reached by the iteration limit; `thrust_swing` in each record is how much the thrust still moved at the end.
+
+| Run (record) | Cells | Thrust | Torque | End of run |
+| --- | ---: | ---: | ---: | --- |
+| [coarse_disk_1layer](results/study_20261121/coarse_disk_1layer.json): coarse, original zone, snapped mesh with 1 layer | 422,311 | 4272 N (-5.2 %) | 748 N m (+1.8 %) | stopped at 4000 iterations |
+| [coarse_disk_2layers](results/study_20261121/coarse_disk_2layers.json): coarse, original zone, snapped mesh with 2 layers | 463,079 | 4028 N (-10.6 %) | 751 N m (+2.2 %) | stopped at 4000 iterations |
+| [coarse_disk_2layers_symm](results/study_20261121/coarse_disk_2layers_symm.json): coarse, original zone, 2 layers, the four sides as symmetry instead of a slip wall | 463,079 | 4027 N (-10.6 %) | 751 N m (+2.2 %) | stopped at 4000 iterations |
+| [coarse_disk_nolayers](results/study_20261121/coarse_disk_nolayers.json): coarse, original zone, snapped mesh without layers | 381,703 | 4004 N (-11.1 %) | 712 N m (-3.2 %) | settled |
+| [coarse_zone_disk](results/study_20261121/coarse_zone_disk.json): coarse, rotating zone as in the original case on disk: x -0.1 to 0.95 m (ends on the hub), radius 0.5 m | 586,343 | 3749 N (-16.8 %) | 777 N m (+5.7 %) | settled |
+| [coarse](results/study_20261121/coarse.json): snapped mesh, propeller cells 6.25 mm, box 25 mm, 5 default layers | 586,343 | 3382 N (-24.9 %) | 586 N m (-20.3 %) | settled |
+| [medium](results/study_20261121/medium.json): snapped mesh, propeller cells 3.1 mm, box 12.5 mm, 5 default layers (close to the snappyHexMesh sizes) | 2,600,968 | 3534 N (-21.6 %) | 592 N m (-19.5 %) | stopped at 1829 iterations |
+| [coarse_disk_cut](results/study_20261121/coarse_disk_cut.json): coarse, original zone, cut cells, no layers | 430,981 | 4777 N (+6.0 %) | 806 N m (+9.7 %) | stopped at 4000 iterations |
+| [coarse_disk_offset4](results/study_20261121/coarse_disk_offset4.json): coarse, original zone, offset layers: 4 layers, first cell 0.6 mm (y+ about 100), ratio 1.3 | 587,754 | 4696 N (+4.2 %) | 897 N m (+22.1 %) | stopped at 4000 iterations |
+| [coarse_disk_offset8](results/study_20261121/coarse_disk_offset8.json): coarse, original zone, offset layers: 8 layers, first cell 0.2 mm (y+ about 35), ratio 1.3 | 752,444 | 4622 N (+2.6 %) | 947 N m (+28.9 %) | stopped at 4000 iterations |
+| [coarse_disk_offset4_edges](results/study_20261121/coarse_disk_offset4_edges.json): coarse sizes with automatic refinement to 1.6 mm at blade edges and tips (minCellSize), offset layers: 4 layers, first cell 0.6 mm | 1,541,509 | 4904 N (+8.8 %) | 835 N m (+13.6 %) | stopped at 4000 iterations |
+| [coarse_zone_readme](results/study_20261121/coarse_zone_readme.json): coarse, rotating zone as in the published topoSetDict: a cylinder along z, radius 0.64 m, centred at x 0.56 | 586,343 | 3988 N (-11.5 %) | 869 N m (+18.2 %) | stopped at 4000 iterations |
+| [coarse_zone_big](results/study_20261121/coarse_zone_big.json): coarse, rotating zone enlarged: x -0.5 to 1.8 m, radius 0.8 m | 586,343 | 5320 N (+18.1 %) | 836 N m (+13.8 %) | stopped at 4000 iterations |
+| [coarse_zone_huge](results/study_20261121/coarse_zone_huge.json): coarse, rotating zone x -1 to 3.5 m, radius 1 m: does the thrust settle as the zone grows? | 586,343 | 375 N (-91.7 %) | 218 N m (-70.3 %) | stopped at 3794 iterations |
+
+Two more results are quoted in the Tessera guide without a record kept: the propeller on a turning (sliding) mesh, 436,000 cells, 6.7 turns: 3887 N (−13.7 %) and 583 N m (−20.7 %); and a snapped mesh with 2 layers at 2.1 million cells: −6.1 % and +7.6 % (its archived run stopped with an error at iteration 2264).
 
 ## What the comparison shows
 
@@ -103,3 +118,7 @@ The [case definition](https://github.com/Ultravis66/tessera/blob/main/tests/vali
 * [Tessera](https://github.com/Ultravis66/tessera): the mesher.
 * [tessera-validation](https://github.com/Ultravis66/tessera-validation): the benchmarks with measured or exact references.
 * [NASA Rotor 37 with Tessera](https://github.com/Ultravis66/NASA-Rotor37-turbomachinery-tessera): the compressor rotor against NASA data.
+
+## Licence
+
+GPL-3.0-or-later, as Tessera: see [LICENSE](LICENSE). The propeller geometry and the reference numbers belong to the original repository.
